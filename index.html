@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>密度瓶製作與科學原理互動簡報</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #131e33;
+      --panel-2: #192844;
+      --text: #eef4ff;
+      --muted: #9fb0cc;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top right, #172a4d, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.75);
+      backdrop-filter: blur(8px);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: #22375e;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.active-pill {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-2);
+      color: #a7f3d0;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1020px;
+      background: rgba(19, 30, 51, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.28s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #062033;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    /* 模擬器區塊 */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 22px;
+      }
+    }
+
+    .bottle-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bottle {
+      position: relative;
+      width: 150px;
+      height: 230px;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      border-radius: 18px 18px 24px 24px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.08);
+    }
+
+    .layer-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: rgba(125, 211, 252, 0.24);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+      transition: all 0.55s ease;
+    }
+
+    .layer-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: rgba(52, 211, 153, 0.28);
+      transition: all 0.55s ease;
+    }
+
+    .bottle.mixed .layer-top {
+      height: 100%;
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.28), rgba(52, 211, 153, 0.28));
+      border-bottom-color: transparent;
+    }
+
+    .bottle.mixed .layer-bottom {
+      height: 0%;
+      opacity: 0;
+    }
+
+    .bead {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.4s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .bead.uv {
+      background: #fde047;
+      border: 2px solid #fef9c3;
+      top: 46%;
+      left: 32%;
+    }
+
+    .bead.abs {
+      background: #f472b6;
+      border: 2px solid #fbcfe8;
+      top: 46%;
+      left: 58%;
+    }
+
+    .bottle.mixed .bead.uv {
+      top: 14%;
+    }
+
+    .bottle.mixed .bead.abs {
+      top: 80%;
+    }
+
+    .legend {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .speaker-box {
+      display: none;
+      margin: 0 auto 24px;
+      max-width: 1020px;
+      width: calc(100% - 48px);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .speaker-box.show {
+      display: block;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.8);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">密度瓶實驗互動簡報</div>
+    <div class="controls">
+      <button id="btnNotes">💡 講者提示</button>
+      <button id="btnPrev">← 上一頁</button>
+      <button id="btnNext" class="primary">下一頁 →</button>
+    </div>
+  </header>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main>
+    <!-- 第 1 頁 -->
+    <section class="slide active" data-note="開場提問：先讓觀眾猜測為什麼珠子一開始停在中間，搖晃後卻分開跑到上下兩端。">
+      <span class="tag">01 / 開場觀察</span>
+      <h1>密度瓶的製作與科學原理</h1>
+      <p>透過「20% 食鹽水溶液」、「異丙醇」、「ABS 珠」與「UV 珠」，觀察液體分層、暫時混合與珠子沉浮變化的有趣現象。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>觀察焦點 1：液體位置</h3>
+          <p>靜置時，食鹽水溶液在下方、異丙醇在上方；搖晃後兩者暫時混合。</p>
+        </div>
+        <div class="card">
+          <h3>觀察焦點 2：珠子位置</h3>
+          <p>靜置時珠子停在交界處附近；搖晃後 ABS 珠沉底、UV 珠浮上。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 2 頁 -->
+    <section class="slide" data-note="介紹材料與實驗步驟 1～4，提醒觀眾注意體積比例與搖晃前後的差異。">
+      <span class="tag">02 / 實驗步驟</span>
+      <h2>四個核心實驗步驟</h2>
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <div><strong>配置 20% 食鹽水溶液 40 mL</strong><p style="margin:4px 0 0;">準備足夠鹽分的食鹽水作為下層高密度液體。</p></div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <div><strong>倒入 40 mL 異丙醇</strong><p style="margin:4px 0 0;">加入異丙醇（常見乾洗手原料），觀察上下液層分布。</p></div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <div><strong>放入 ABS 珠與 UV 珠</strong><p style="margin:4px 0 0;">靜置觀察珠子位置，並對照圖中 A、D 靜止狀態。</p></div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">4</span>
+          <div><strong>搖晃後觀察變化</strong><p style="margin:4px 0 0;">液體暫時混合，ABS 珠沉於底部、UV 珠浮在上方（對照 B、C 階段）。</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 第 3 頁 -->
+    <section class="slide" data-note="引導觀眾把實驗照片中的 A、B、C、D 對應到靜止、搖晃與重新靜置的歷程。">
+      <span class="tag">03 / 階段對照</span>
+      <h2>A → B → C → D 變化歷程</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>A 階段：初始靜止分層</h3>
+          <p>食鹽水在下、異丙醇在上，珠子停留在交界附近。</p>
+        </div>
+        <div class="card">
+          <h3>B 階段：搖晃後開始分離</h3>
+          <p>混合液體密度介於兩珠之間，ABS 珠往下沉、UV 珠往上浮。</p>
+        </div>
+        <div class="card">
+          <h3>C 階段：上下端分布明顯</h3>
+          <p>UV 珠聚集於上方、ABS 珠聚集於下方，液體逐步恢復分層。</p>
+        </div>
+        <div class="card">
+          <h3>D 階段：再次靜置回復</h3>
+          <p>液體重新分層，珠子回到原本的平衡位置。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 4 頁 -->
+    <section class="slide" data-note="說明原理時，緊扣「密度高低決定上下位置」與「混合液密度改變珠子沉浮」。">
+      <span class="tag">04 / 科學原理</span>
+      <h2>為什麼會出現這些現象？</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>液體分層與鹽析效應</h3>
+          <p>高濃度食鹽水密度較大、較易留在下方；異丙醇密度較低位於上方，且鹽分會降低醇類在水中的互溶度，促使分層明顯。</p>
+        </div>
+        <div class="card">
+          <h3>珠子沉浮與密度變化</h3>
+          <p>物體在液體中的沉浮取決於彼此密度大小。搖晃使液體暫時混合、密度改變，導致 ABS 珠下沉、UV 珠上浮；靜置後再回復平衡。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 5 頁 -->
+    <section class="slide" data-note="互動演示頁：點擊「靜止狀態」與「搖晃混合」切換觀察，可搭配提問增加互動。">
+      <span class="tag">05 / 互動模擬</span>
+      <h2>靜止 vs. 搖晃狀態模擬</h2>
+      <div class="sim-layout">
+        <div class="bottle-stage">
+          <div class="bottle" id="simBottle">
+            <div class="layer-top"></div>
+            <div class="layer-bottom"></div>
+            <div class="bead uv" title="UV 珠"></div>
+            <div class="bead abs" title="ABS 珠"></div>
+          </div>
+          <div class="legend">黃點：UV 珠 ｜ 粉點：ABS 珠</div>
+        </div>
+        <div>
+          <p id="simDesc">目前為<strong>靜止狀態</strong>：上下液層分明，珠子位於交界附近。</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button id="btnStatic" class="active-pill">靜止狀態</button>
+            <button id="btnShake" class="primary">搖晃混合</button>
+          </div>
+          <p style="margin-top:16px; font-size:0.92rem;">
+            簡報小技巧：上台時可先點「搖晃混合」讓觀眾說出珠子流向，再點「靜止狀態」驗證回復現象。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="speaker-box" id="speakerBox"></div>
+
+  <footer>
+    <span id="pageIndicator">第 1 / 5 頁</span>
+    <span>操作提示：可用 ← → 方向鍵或空白鍵翻頁；按 F11 全螢幕播放</span>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnNotes = document.getElementById("btnNotes");
+    const speakerBox = document.getElementById("speakerBox");
+    const pageIndicator = document.getElementById("pageIndicator");
+    const progressBar = document.getElementById("progressBar");
+
+    const simBottle = document.getElementById("simBottle");
+    const simDesc = document.getElementById("simDesc");
+    const btnStatic = document.getElementById("btnStatic");
+    const btnShake = document.getElementById("btnShake");
+
+    let current = 0;
+    let notesVisible = false;
+
+    function render() {
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === current));
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === slides.length - 1;
+      pageIndicator.textContent = `第 ${current + 1} / ${slides.length} 頁`;
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      speakerBox.textContent = "💡 講者提示：" + (slides[current].dataset.note || "");
+      speakerBox.classList.toggle("show", notesVisible);
+    }
+
+    btnPrev.addEventListener("click", () => {
+      if (current > 0) { current--; render(); }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (current < slides.length - 1) { current++; render(); }
+    });
+
+    btnNotes.addEventListener("click", () => {
+      notesVisible = !notesVisible;
+      btnNotes.classList.toggle("active-pill", notesVisible);
+      render();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        if (current < slides.length - 1) { current++; render(); }
+      } else if (e.key === "ArrowLeft") {
+        if (current > 0) { current--; render(); }
+      }
+    });
+
+    btnStatic.addEventListener("click", () => {
+      simBottle.classList.remove("mixed");
+      btnStatic.classList.add("active-pill");
+      btnShake.classList.remove("active-pill");
+      simDesc.innerHTML = "目前為<strong>靜止狀態</strong>：上下液層分明，珠子位於交界附近。";
+    });
+
+    btnShake.addEventListener("click", () => {
+      simBottle.classList.add("mixed");
+      btnShake.classList.add("active-pill");
+      btnStatic.classList.remove("active-pill");
+      simDesc.innerHTML = "目前為<strong>搖晃混合</strong>：液體暫時混合，ABS 珠（粉點）下沉、UV 珠（黃點）上浮。";
+    });
+
+    render();
+  </script>
+</body>
+</html>
