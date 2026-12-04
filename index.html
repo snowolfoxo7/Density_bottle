@@ -4,548 +4,748 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>密度瓶製作與科學原理互動簡報</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1220;
-      --panel: #131e33;
-      --panel-2: #192844;
-      --text: #eef4ff;
-      --muted: #9fb0cc;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --warn: #fbbf24;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg-canvas: #090d16;
+      --accent-teal: #14b8a6;
+      --accent-amber: #f59e0b;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: radial-gradient(circle at top right, #172a4d, var(--bg) 60%);
-      color: var(--text);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at 18% 12%, #132238 0%, #090d16 52%, #05080f 100%);
+      color: #f8fafc;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       overflow-x: hidden;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.75);
-      backdrop-filter: blur(8px);
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-family: inherit;
-      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    button:hover:not(:disabled) {
-      background: #22375e;
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    button.primary {
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      border-color: transparent;
-      color: #fff;
-      font-weight: 600;
-    }
-
-    button.active-pill {
-      background: rgba(52, 211, 153, 0.18);
-      border-color: var(--accent-2);
-      color: #a7f3d0;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 20%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.3s ease;
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 24px;
-    }
-
+    /* 簡報投影片切換動畫 */
     .slide {
       display: none;
-      width: 100%;
-      max-width: 1020px;
-      background: rgba(19, 30, 51, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      animation: fadeIn 0.28s ease;
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .slide.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
-      line-height: 1.25;
-      margin-bottom: 14px;
-    }
-
-    h2 {
-      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-      line-height: 1.3;
-      margin-bottom: 18px;
-    }
-
-    p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 1.02rem;
-      margin-bottom: 14px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
-    }
-
-    .card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      color: #fff;
-    }
-
-    .step-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .step-item {
       display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      border-radius: 12px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: slideEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .step-num {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #062033;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-    }
-
-    /* 模擬器區塊 */
-    .sim-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 24px;
-      align-items: center;
-      margin-top: 16px;
-    }
-
-    @media (max-width: 760px) {
-      .sim-layout {
-        grid-template-columns: 1fr;
+    @keyframes slideEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
       }
-      .slide {
-        padding: 22px;
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
       }
     }
 
-    .bottle-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+    /* 模擬瓶子內部流體與珠子過渡效果 */
+    .fluid-top,
+    .fluid-bottom,
+    .fluid-mix,
+    .bead-abs,
+    .bead-uv {
+      transition: all 0.65s cubic-bezier(0.34, 1.25, 0.64, 1);
     }
 
-    .bottle {
-      position: relative;
-      width: 150px;
-      height: 230px;
-      border: 3px solid rgba(255, 255, 255, 0.55);
-      border-radius: 18px 18px 24px 24px;
-      overflow: hidden;
-      background: #0f172a;
-      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.08);
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
-    .layer-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 50%;
-      background: rgba(125, 211, 252, 0.24);
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
-      transition: all 0.55s ease;
+    .float-soft {
+      animation: floatSoft 3.2s ease-in-out infinite;
     }
 
-    .layer-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 50%;
-      background: rgba(52, 211, 153, 0.28);
-      transition: all 0.55s ease;
+    /* 自訂捲軸樣式 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-
-    .bottle.mixed .layer-top {
-      height: 100%;
-      background: linear-gradient(180deg, rgba(125, 211, 252, 0.28), rgba(52, 211, 153, 0.28));
-      border-bottom-color: transparent;
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
     }
-
-    .bottle.mixed .layer-bottom {
-      height: 0%;
-      opacity: 0;
-    }
-
-    .bead {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.4s ease;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    }
-
-    .bead.uv {
-      background: #fde047;
-      border: 2px solid #fef9c3;
-      top: 46%;
-      left: 32%;
-    }
-
-    .bead.abs {
-      background: #f472b6;
-      border: 2px solid #fbcfe8;
-      top: 46%;
-      left: 58%;
-    }
-
-    .bottle.mixed .bead.uv {
-      top: 14%;
-    }
-
-    .bottle.mixed .bead.abs {
-      top: 80%;
-    }
-
-    .legend {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .speaker-box {
-      display: none;
-      margin: 0 auto 24px;
-      max-width: 1020px;
-      width: calc(100% - 48px);
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      color: #fde68a;
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    .speaker-box.show {
-      display: block;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      border-top: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.8);
-      font-size: 0.9rem;
-      color: var(--muted);
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand">密度瓶實驗互動簡報</div>
-    <div class="controls">
-      <button id="btnNotes">💡 講者提示</button>
-      <button id="btnPrev">← 上一頁</button>
-      <button id="btnNext" class="primary">下一頁 →</button>
+<body class="flex flex-col justify-between min-h-screen select-none sm:select-auto">
+
+  <!-- 頂部導覽與進度條 -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-2 z-20">
+    <div class="flex items-center justify-between gap-3 bg-slate-900/75 backdrop-blur-md border border-slate-800/90 rounded-2xl px-4 py-2.5 shadow-lg">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-300 border border-teal-400/30 font-bold text-sm">
+          ⚗️
+        </span>
+        <div class="truncate">
+          <p class="text-xs sm:text-sm font-bold text-slate-100 truncate">密度瓶製作與科學原理互動簡報</p>
+          <p class="hidden sm:block text-[11px] text-slate-400">使用 ← / → 方向鍵或下方按鈕切換投影片</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span id="slideCounter" class="text-xs sm:text-sm font-semibold px-3 py-1 rounded-full bg-slate-800 text-teal-300 border border-slate-700">
+          1 / 6
+        </span>
+        <button
+          id="btnToggleNotes"
+          type="button"
+          class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+          title="顯示或隱藏講者提示"
+        >
+          💡 講者提示
+        </button>
+      </div>
+    </div>
+
+    <!-- 進度條 -->
+    <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden mt-2.5">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-400 rounded-full transition-all duration-300" style="width: 16.6%;"></div>
     </div>
   </header>
-  <div class="progress-wrap">
-    <div class="progress-bar" id="progressBar"></div>
+
+  <!-- 講者提示抽屜（可開關） -->
+  <div id="speakerNotePanel" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 mt-2 z-20">
+    <div class="rounded-2xl bg-amber-500/10 border border-amber-400/30 px-4 py-3 text-xs sm:text-sm text-amber-100 flex items-start gap-3">
+      <span class="text-base mt-0.5">🎤</span>
+      <p id="speakerNoteText" class="leading-relaxed">載入講者提示中...</p>
+    </div>
   </div>
 
-  <main>
-    <!-- 第 1 頁 -->
-    <section class="slide active" data-note="開場提問：先讓觀眾猜測為什麼珠子一開始停在中間，搖晃後卻分開跑到上下兩端。">
-      <span class="tag">01 / 開場觀察</span>
-      <h1>密度瓶的製作與科學原理</h1>
-      <p>透過「20% 食鹽水溶液」、「異丙醇」、「ABS 珠」與「UV 珠」，觀察液體分層、暫時混合與珠子沉浮變化的有趣現象。</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>觀察焦點 1：液體位置</h3>
-          <p>靜置時，食鹽水溶液在下方、異丙醇在上方；搖晃後兩者暫時混合。</p>
-        </div>
-        <div class="card">
-          <h3>觀察焦點 2：珠子位置</h3>
-          <p>靜置時珠子停在交界處附近；搖晃後 ABS 珠沉底、UV 珠浮上。</p>
-        </div>
+  <!-- 主簡報舞台 -->
+  <main id="deckViewport" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-center">
+
+    <!-- 第 1 頁：封面頁 -->
+    <section data-slide="0" data-note="開場建議：先舉起實體密度瓶或展示 A→D 圖片，問學生『為什麼珠子會停在中間？搖晃後又發生了什麼事？』引發好奇心。" class="slide active w-full rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 shadow-2xl p-6 sm:p-10 lg:p-14 flex-col justify-between min-h-[520px] sm:min-h-[560px] relative overflow-hidden">
+      <!-- 背景裝飾光暈 -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-teal-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-wrap items-center gap-2.5">
+        <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300 border border-teal-400/30">
+          自然科學 × 實驗探究 × 簡報設計
+        </span>
+        <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+          密度、浮力與鹽析分層
+        </span>
       </div>
-    </section>
 
-    <!-- 第 2 頁 -->
-    <section class="slide" data-note="介紹材料與實驗步驟 1～4，提醒觀眾注意體積比例與搖晃前後的差異。">
-      <span class="tag">02 / 實驗步驟</span>
-      <h2>四個核心實驗步驟</h2>
-      <ul class="step-list">
-        <li class="step-item">
-          <span class="step-num">1</span>
-          <div><strong>配置 20% 食鹽水溶液 40 mL</strong><p style="margin:4px 0 0;">準備足夠鹽分的食鹽水作為下層高密度液體。</p></div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">2</span>
-          <div><strong>倒入 40 mL 異丙醇</strong><p style="margin:4px 0 0;">加入異丙醇（常見乾洗手原料），觀察上下液層分布。</p></div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">3</span>
-          <div><strong>放入 ABS 珠與 UV 珠</strong><p style="margin:4px 0 0;">靜置觀察珠子位置，並對照圖中 A、D 靜止狀態。</p></div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">4</span>
-          <div><strong>搖晃後觀察變化</strong><p style="margin:4px 0 0;">液體暫時混合，ABS 珠沉於底部、UV 珠浮在上方（對照 B、C 階段）。</p></div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 第 3 頁 -->
-    <section class="slide" data-note="引導觀眾把實驗照片中的 A、B、C、D 對應到靜止、搖晃與重新靜置的歷程。">
-      <span class="tag">03 / 階段對照</span>
-      <h2>A → B → C → D 變化歷程</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>A 階段：初始靜止分層</h3>
-          <p>食鹽水在下、異丙醇在上，珠子停留在交界附近。</p>
-        </div>
-        <div class="card">
-          <h3>B 階段：搖晃後開始分離</h3>
-          <p>混合液體密度介於兩珠之間，ABS 珠往下沉、UV 珠往上浮。</p>
-        </div>
-        <div class="card">
-          <h3>C 階段：上下端分布明顯</h3>
-          <p>UV 珠聚集於上方、ABS 珠聚集於下方，液體逐步恢復分層。</p>
-        </div>
-        <div class="card">
-          <h3>D 階段：再次靜置回復</h3>
-          <p>液體重新分層，珠子回到原本的平衡位置。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 第 4 頁 -->
-    <section class="slide" data-note="說明原理時，緊扣「密度高低決定上下位置」與「混合液密度改變珠子沉浮」。">
-      <span class="tag">04 / 科學原理</span>
-      <h2>為什麼會出現這些現象？</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>液體分層與鹽析效應</h3>
-          <p>高濃度食鹽水密度較大、較易留在下方；異丙醇密度較低位於上方，且鹽分會降低醇類在水中的互溶度，促使分層明顯。</p>
-        </div>
-        <div class="card">
-          <h3>珠子沉浮與密度變化</h3>
-          <p>物體在液體中的沉浮取決於彼此密度大小。搖晃使液體暫時混合、密度改變，導致 ABS 珠下沉、UV 珠上浮；靜置後再回復平衡。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 第 5 頁 -->
-    <section class="slide" data-note="互動演示頁：點擊「靜止狀態」與「搖晃混合」切換觀察，可搭配提問增加互動。">
-      <span class="tag">05 / 互動模擬</span>
-      <h2>靜止 vs. 搖晃狀態模擬</h2>
-      <div class="sim-layout">
-        <div class="bottle-stage">
-          <div class="bottle" id="simBottle">
-            <div class="layer-top"></div>
-            <div class="layer-bottom"></div>
-            <div class="bead uv" title="UV 珠"></div>
-            <div class="bead abs" title="ABS 珠"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-6">
+        <div class="lg:col-span-7 space-y-5">
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+            密度瓶製作與<br />
+            <span class="bg-gradient-to-r from-teal-300 via-emerald-300 to-amber-300 bg-clip-text text-transparent">
+              科學原理
+            </span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            從 20% 食鹽水溶液與異丙醇的配製、ABS 珠與 UV 珠的沉浮變化，到如何用清楚的視覺架構把實驗做成一場吸睛的簡報。
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="goToSlide(1)" class="px-5 py-3 rounded-2xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-teal-500/20 transition cursor-pointer">
+              開始探索實驗 →
+            </button>
+            <button type="button" onclick="goToSlide(3)" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-sm sm:text-base border border-slate-700 transition cursor-pointer">
+              跳轉至原理與互動模擬
+            </button>
           </div>
-          <div class="legend">黃點：UV 珠 ｜ 粉點：ABS 珠</div>
         </div>
-        <div>
-          <p id="simDesc">目前為<strong>靜止狀態</strong>：上下液層分明，珠子位於交界附近。</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-            <button id="btnStatic" class="active-pill">靜止狀態</button>
-            <button id="btnShake" class="primary">搖晃混合</button>
+
+        <!-- 右側視覺預覽卡 -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-5 sm:p-6 shadow-xl float-soft">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+              <span>實驗核心焦點</span>
+              <span class="text-teal-300 font-semibold">40 mL : 40 mL</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between rounded-xl bg-sky-500/10 border border-sky-400/25 px-4 py-3">
+                <span class="text-sm font-medium text-sky-200">上層液體</span>
+                <span class="text-sm font-bold text-sky-300">異丙醇（IPA）40 mL</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-amber-500/10 border border-amber-400/25 px-4 py-3">
+                <span class="text-sm font-medium text-amber-200">交界雙珠</span>
+                <span class="text-sm font-bold text-amber-300">ABS 珠 ＋ UV 珠</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-teal-500/10 border border-teal-400/25 px-4 py-3">
+                <span class="text-sm font-medium text-teal-200">下層液體</span>
+                <span class="text-sm font-bold text-teal-300">20% 食鹽水溶液 40 mL</span>
+              </div>
+            </div>
           </div>
-          <p style="margin-top:16px; font-size:0.92rem;">
-            簡報小技巧：上台時可先點「搖晃混合」讓觀眾說出珠子流向，再點「靜止狀態」驗證回復現象。
+        </div>
+      </div>
+
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-t border-slate-800/80 pt-4">
+        <span>含 6 張互動投影片：材料準備、四步操作與 A–D 現象、原理與互動模擬、課堂與簡報技巧</span>
+        <span>支援鍵盤左右鍵切換</span>
+      </div>
+    </section>
+
+    <!-- 第 2 頁：實驗材料與準備 -->
+    <section data-slide="1" data-note="講解重點：提醒學生量取液體時視線要與凹液面平行；食鹽水溶液需先完全溶解成 20% 濃度，才能確保鹽析與密度分層效果明顯。" class="slide w-full rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 shadow-2xl p-6 sm:p-10 flex-col justify-between min-h-[520px] sm:min-h-[560px]">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300 mb-2">
+          <span>01 / 材料與前置準備</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">實驗材料清單與準備要點</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2">
+          簡報中先用清楚的卡片列出材料與體積，能讓聽眾快速掌握實驗設定與安全提醒。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5 hover:border-teal-500/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-300 flex items-center justify-center text-xl mb-3">🧂</div>
+          <h3 class="text-lg font-bold text-white">20% 食鹽水溶液 40 mL</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            高濃度食鹽水提供較大密度，也是促使水與異丙醇分層的關鍵角色。
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5 hover:border-sky-500/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center text-xl mb-3">🧪</div>
+          <h3 class="text-lg font-bold text-white">異丙醇（IPA）40 mL</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            常見的乾洗手原料之一，密度低於水與食鹽水，靜置時位於上層。
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5 hover:border-amber-500/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center text-xl mb-3">⚪</div>
+          <h3 class="text-lg font-bold text-white">ABS 珠</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            熱塑性塑膠珠，密度相對較高；在混合液中比 UV 珠更容易下沉。
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5 hover:border-emerald-500/50 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center text-xl mb-3">☀️</div>
+          <h3 class="text-lg font-bold text-white">UV 珠</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            感應紫外線變色的塑膠珠，密度較低；搖晃混合時會傾向浮向較上方。
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/70 border border-slate-800 p-5 hover:border-purple-500/50 transition sm:col-span-2 lg:col-span-2">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center text-xl mb-3">🫙</div>
+          <h3 class="text-lg font-bold text-white">透明瓶身與蓋子（＋量筒/滴管）</h3>
+          <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">
+            建議選用高透明度、瓶壁平整的瓶子，方便觀察液體介面與珠子位置；搖晃前務必旋緊瓶蓋，並留意異丙醇遠離火源與避免誤食。
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-teal-500/10 border border-teal-400/25 px-4 py-3 text-xs sm:text-sm text-teal-100 flex items-center justify-between">
+        <span>簡報排版建議：材料頁避免塞滿長文，用「名稱＋用量＋角色一句話」最易閱讀。</span>
+      </div>
+    </section>
+
+    <!-- 第 3 頁：實驗步驟（1-4）與 A、B、C、D 四階段觀察 -->
+    <section data-slide="2" data-note="講解重點：把文字步驟 1–4 與圖片 A–D 對應起來。A 與 D 是靜止分層狀態，珠子停在交界；B 與 C 是搖晃後暫時混合或過渡狀態，ABS 珠沉底、UV 珠浮上。" class="slide w-full rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 shadow-2xl p-6 sm:p-10 flex-col justify-between min-h-[520px] sm:min-h-[560px]">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300 mb-2">
+          <span>02 / 實驗步驟與 A–D 現象對照</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">四步驟操作與靜置／搖晃變化</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-5 items-stretch">
+        <!-- 左側 1-4 步驟 -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex gap-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+            <span class="w-8 h-8 shrink-0 rounded-xl bg-teal-500 text-slate-950 font-black flex items-center justify-center text-sm">1</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">配製 20% 食鹽水溶液 40 mL</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">先倒入透明瓶底，建立高密度下層液體。</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+            <span class="w-8 h-8 shrink-0 rounded-xl bg-sky-400 text-slate-950 font-black flex items-center justify-center text-sm">2</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">倒入 40 mL 異丙醇（乾洗手原料）</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">緩緩加入上層，形成清晰分層介面。</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+            <span class="w-8 h-8 shrink-0 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm">3</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">放入 ABS 珠與 UV 珠（靜置狀態）</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">食鹽水在下、異丙醇在上，雙珠停留在混合溶液／介面正中間。</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5">
+            <span class="w-8 h-8 shrink-0 rounded-xl bg-rose-400 text-slate-950 font-black flex items-center justify-center text-sm">4</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white">搖晃瓶身（搖晃狀態 → 重新分層）</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">溶液暫時混合，ABS 珠沉於底部、UV 珠浮在上方；靜置後再回復分層。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側 A-D 四階段視覺卡片 -->
+        <div class="lg:col-span-6 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 sm:p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs sm:text-sm font-bold text-slate-200">實驗圖解四階段（A → B → C → D）</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-300">靜止 ↔ 搖晃</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-auto">
+            <!-- A -->
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 flex flex-col items-center text-center">
+              <span class="text-xs font-black text-teal-300 mb-2">階段 A（靜置）</span>
+              <div class="w-14 h-24 rounded-lg border border-slate-600 overflow-hidden flex flex-col relative bg-slate-800">
+                <div class="h-1/2 bg-sky-400/35"></div>
+                <div class="h-1/2 bg-teal-500/45"></div>
+                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-slate-900"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-900"></span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-2 leading-snug">分層清楚<br/>雙珠居中</p>
+            </div>
+
+            <!-- B -->
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 flex flex-col items-center text-center">
+              <span class="text-xs font-black text-amber-300 mb-2">階段 B（搖晃）</span>
+              <div class="w-14 h-24 rounded-lg border border-slate-600 overflow-hidden flex flex-col justify-between p-1.5 relative bg-gradient-to-b from-sky-400/25 via-teal-400/30 to-teal-600/35">
+                <div class="flex justify-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-900"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-900"></span>
+                </div>
+                <div class="flex justify-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-slate-900"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-slate-900"></span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-2 leading-snug">暫時混溶<br/>UV 上、ABS 下</p>
+            </div>
+
+            <!-- C -->
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 flex flex-col items-center text-center">
+              <span class="text-xs font-black text-amber-300 mb-2">階段 C（回穩中）</span>
+              <div class="w-14 h-24 rounded-lg border border-slate-600 overflow-hidden flex flex-col justify-between p-1.5 relative bg-gradient-to-b from-sky-400/30 via-slate-700/40 to-teal-500/40">
+                <div class="flex justify-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-900"></span>
+                </div>
+                <div class="flex justify-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-slate-900"></span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-2 leading-snug">液體漸分層<br/>珠子向中間靠攏</p>
+            </div>
+
+            <!-- D -->
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 flex flex-col items-center text-center">
+              <span class="text-xs font-black text-emerald-300 mb-2">階段 D（再靜置）</span>
+              <div class="w-14 h-24 rounded-lg border border-slate-600 overflow-hidden flex flex-col relative bg-slate-800">
+                <div class="h-1/2 bg-sky-400/35"></div>
+                <div class="h-1/2 bg-teal-500/45"></div>
+                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-slate-900"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-900"></span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-2 leading-snug">恢復分層<br/>雙珠回到交界</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            小提醒：在簡報中放實驗照片時，加上「A/B/C/D 標籤」與「箭頭方向」，觀眾一眼就能看懂動態順序。
           </p>
         </div>
       </div>
     </section>
+
+    <!-- 第 4 頁：核心科學原理 -->
+    <section data-slide="3" data-note="講解重點：為什麼原本水與異丙醇可以互溶，加了高濃度食鹽卻會分層？因為食鹽解離出的鈉離子、氯離子會強烈吸引水分子（水合作用／鹽析效應），把水拉到下層，讓異丙醇被排擠到上層。" class="slide w-full rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 shadow-2xl p-6 sm:p-10 flex-col justify-between min-h-[520px] sm:min-h-[560px]">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300 mb-2">
+          <span>03 / 核心科學原理</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">密度高低、鹽析分層與浮力變化</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-6">
+        <!-- 原理 1 -->
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 text-teal-300 mb-3">原理一：鹽析與分層</span>
+            <h3 class="text-lg font-bold text-white mb-2">食鹽水為什麼在底、異丙醇在上？</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              純水與異丙醇原本可互溶，但高濃度食鹽水溶液（20%）中的離子會牢牢吸引水分子，降低水與異丙醇的互溶度，加上食鹽水密度較大、異丙醇密度較小，因此形成明顯上下分層。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-teal-300 font-medium">
+            下層：20% 食鹽水（密度高）｜上層：異丙醇（密度低）
+          </div>
+        </div>
+
+        <!-- 原理 2 -->
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 mb-3">原理二：物體沉浮與密度</span>
+            <h3 class="text-lg font-bold text-white mb-2">珠子為什麼停在中間？</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              物體在液體中的沉浮取決於「物體密度」與「周圍液體密度」的比較。雙珠密度介於較高密度的食鹽水與較低密度的異丙醇之間，因此在靜止分層的交界／過渡帶停留。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-amber-300 font-medium">
+            液體密度大於珠子 → 上浮；小於珠子 → 下沉
+          </div>
+        </div>
+
+        <!-- 原理 3 -->
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 mb-3">原理三：搖晃混合與再分離</span>
+            <h3 class="text-lg font-bold text-white mb-2">為什麼搖晃後 ABS 沉底、UV 浮上？</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              搖晃使兩層液體暫時混合成過渡密度區，且產生擾動與微氣泡／局部密度差異：密度較高的 ABS 珠沉向底部，密度較低的 UV 珠浮向頂部；停止搖晃後，系統再次趨於穩定分層。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-rose-300 font-medium">
+            相對密度排序概念：食鹽水 ＞ ABS 珠 ＞ UV 珠 ＞ 異丙醇
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-950/80 border border-slate-800 px-5 py-3.5 text-xs sm:text-sm text-slate-300">
+        <strong class="text-white">講解口訣：</strong>「靜止看分層與交界，搖晃看相對密度高低，靜置看恢復平衡。」
+      </div>
+    </section>
+
+    <!-- 第 5 頁：互動模擬器（靜止狀態 vs 搖晃狀態） -->
+    <section data-slide="4" data-note="互動教學建議：請台下同學先預測切換成『搖晃狀態』時，ABS 珠與 UV 珠會往哪裡移動，再按下按鈕驗證，搭配第 3 頁的 A–D 圖對照效果最好！" class="slide w-full rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 shadow-2xl p-6 sm:p-10 flex-col justify-between min-h-[520px] sm:min-h-[560px]">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300 mb-2">
+          <span>04 / 互動實驗模擬器</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">切換「靜止狀態」與「搖晃狀態」</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-5 items-center">
+        <!-- 左側互動控制與狀態說明 -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap gap-3">
+            <button
+              id="btnStaticState"
+              type="button"
+              onclick="setBottleState('static')"
+              class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-teal-500 text-slate-950 shadow-lg shadow-teal-500/20 transition cursor-pointer"
+            >
+              🧊 靜止狀態（Static）
+            </button>
+            <button
+              id="btnShakingState"
+              type="button"
+              onclick="setBottleState('shaking')"
+              class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
+            >
+              🌊 搖晃狀態（Shaking）
+            </button>
+          </div>
+
+          <div id="simStateCard" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="simBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 text-teal-300">
+                目前狀態：靜止分層
+              </span>
+              <span id="simStageHint" class="text-xs text-slate-400">對應實驗圖 A / D</span>
+            </div>
+            <h3 id="simTitle" class="text-xl font-bold text-white">
+              液體上下分層，ABS 珠與 UV 珠停留在交界附近
+            </h3>
+            <p id="simDesc" class="text-sm text-slate-300 leading-relaxed">
+              20% 食鹽水溶液位於底部、異丙醇位於上方；ABS 珠與 UV 珠停在混合溶液／介面正中間，呈現穩定的視覺平衡。
+            </p>
+          </div>
+
+          <!-- 密度比較條 -->
+          <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-2.5">
+            <p class="text-xs font-bold text-slate-300">相對密度概念參考（由高至低）</p>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1"><span>20% 食鹽水溶液</span><span>最高（底層）</span></div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[92%] bg-teal-400 rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1"><span>ABS 珠</span><span>較高（搖晃時沉底）</span></div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[70%] bg-amber-400 rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1"><span>UV 珠</span><span>較低（搖晃時浮上）</span></div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[45%] bg-emerald-300 rounded-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300 mb-1"><span>異丙醇（IPA）</span><span>最低（上層）</span></div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[25%] bg-sky-400 rounded-full"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側視覺模擬瓶 -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="w-16 h-5 rounded-t-lg bg-slate-300 border border-slate-400 shadow-inner"></div>
+          <div class="w-48 sm:w-56 h-72 sm:h-80 rounded-3xl border-2 border-slate-500/80 bg-slate-950/90 p-2 relative overflow-hidden shadow-2xl">
+            <!-- 上層：異丙醇 -->
+            <div id="fluidTop" class="fluid-top w-full h-1/2 rounded-t-2xl bg-gradient-to-b from-sky-400/35 to-sky-300/25 flex items-start justify-center pt-2">
+              <span class="text-[11px] font-semibold text-sky-200 bg-slate-950/60 px-2 py-0.5 rounded-full">異丙醇（上）</span>
+            </div>
+
+            <!-- 下層：20% 食鹽水溶液 -->
+            <div id="fluidBottom" class="fluid-bottom w-full h-1/2 rounded-b-2xl bg-gradient-to-b from-teal-500/35 to-emerald-600/45 flex items-end justify-center pb-2">
+              <span class="text-[11px] font-semibold text-teal-200 bg-slate-950/60 px-2 py-0.5 rounded-full">20% 食鹽水（下）</span>
+            </div>
+
+            <!-- 暫時混合遮罩（搖晃時顯現） -->
+            <div id="fluidMixOverlay" class="fluid-mix pointer-events-none absolute inset-2 rounded-2xl opacity-0 bg-gradient-to-b from-sky-300/20 via-teal-400/30 to-emerald-500/30 flex items-center justify-center">
+              <span class="text-xs font-bold text-amber-200 bg-slate-950/75 px-3 py-1 rounded-full border border-amber-400/30">
+                暫時混合中
+              </span>
+            </div>
+
+            <!-- ABS 珠 -->
+            <div id="beadAbs" class="bead-abs absolute left-1/3 -translate-x-1/2 top-[48%] -translate-y-1/2 flex flex-col items-center">
+              <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-amber-100 shadow-lg flex items-center justify-center text-[9px] font-black text-slate-950">
+                ABS
+              </div>
+            </div>
+
+            <!-- UV 珠 -->
+            <div id="beadUv" class="bead-uv absolute left-2/3 -translate-x-1/2 top-[48%] -translate-y-1/2 flex flex-col items-center">
+              <div class="w-6 h-6 rounded-full bg-white border-2 border-emerald-300 shadow-lg flex items-center justify-center text-[9px] font-black text-slate-900">
+                UV
+              </div>
+            </div>
+          </div>
+          <p id="bottleCaption" class="text-xs text-slate-400 mt-3 text-center">
+            靜止時：ABS 珠與 UV 珠位於交界處附近
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第 6 頁：課堂與簡報製作技巧 -->
+    <section data-slide="5" data-note="收尾建議：可以把這份簡報架構直接套用到你的報告或教學中——先用問題引起興趣，再帶出材料與步驟，接著用互動或對比講原理，最後用提問收尾。" class="slide w-full rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800/90 shadow-2xl p-6 sm:p-10 flex-col justify-between min-h-[520px] sm:min-h-[560px]">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300 mb-2">
+          <span>05 / 簡報設計與課堂講解指南</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white">如何把這場實驗講得清楚又精彩？</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-6">
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-5">
+          <div class="text-2xl mb-2.5">🎯</div>
+          <h3 class="text-lg font-bold text-white mb-2">1. 簡報敘事骨架</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+            <li><strong class="text-teal-300">好奇開場：</strong>先秀出 A→D 現象提問</li>
+            <li><strong class="text-teal-300">配方與步驟：</strong>標明 40 mL 與操作順序</li>
+            <li><strong class="text-teal-300">原理對照：</strong>分層、沉浮、搖晃差異</li>
+            <li><strong class="text-teal-300">總結回饋：</strong>用一句話帶走核心概念</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-5">
+          <div class="text-2xl mb-2.5">🧪</div>
+          <h3 class="text-lg font-bold text-white mb-2">2. 現場演示互動設計</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+            <li>搖晃前先讓觀眾<strong class="text-amber-300">預測</strong>珠子走向</li>
+            <li>對比靜止（雙珠居中）與搖晃（ABS 沉、UV 浮）</li>
+            <li>提醒觀察靜置後是否重新回到分層狀態</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-5">
+          <div class="text-2xl mb-2.5">❓</div>
+          <h3 class="text-lg font-bold text-white mb-2">3. 延伸討論與 Q&amp;A</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+            <li>如果<strong class="text-sky-300">食鹽濃度改變</strong>，分層位置會如何變化？</li>
+            <li>改用其他醇類或不同密度的珠子會怎樣？</li>
+            <li>日常生活中哪裡也看得到「密度分層」？</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-gradient-to-r from-teal-500/15 via-emerald-500/10 to-amber-500/15 border border-teal-400/30 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-sm sm:text-base font-bold text-white">想要調整這份簡報嗎？</p>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">我可以幫你增減頁數、改成小學生／高中生／科展版本，或加入你的實驗照片與數據。</p>
+        </div>
+        <button type="button" onclick="goToSlide(0)" class="px-4 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs sm:text-sm shrink-0 transition cursor-pointer">
+          回到第一頁 ↺
+        </button>
+      </div>
+    </section>
+
   </main>
 
-  <div class="speaker-box" id="speakerBox"></div>
+  <!-- 底部翻頁控制列 -->
+  <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-5 pt-1 z-20">
+    <div class="flex items-center justify-between gap-3 bg-slate-900/80 backdrop-blur-md border border-slate-800/90 rounded-2xl px-4 py-3 shadow-lg">
+      <button
+        id="btnPrev"
+        type="button"
+        onclick="prevSlide()"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-100 font-semibold text-xs sm:text-sm border border-slate-700 transition cursor-pointer"
+      >
+        ← 上一頁
+      </button>
 
-  <footer>
-    <span id="pageIndicator">第 1 / 5 頁</span>
-    <span>操作提示：可用 ← → 方向鍵或空白鍵翻頁；按 F11 全螢幕播放</span>
+      <!-- 頁碼指示點 -->
+      <div id="slideDots" class="flex items-center gap-2" aria-label="投影片指示器"></div>
+
+      <button
+        id="btnNext"
+        type="button"
+        onclick="nextSlide()"
+        class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:opacity-40 disabled:pointer-events-none text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer"
+      >
+        下一頁 →
+      </button>
+    </div>
   </footer>
 
   <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const btnPrev = document.getElementById("btnPrev");
-    const btnNext = document.getElementById("btnNext");
-    const btnNotes = document.getElementById("btnNotes");
-    const speakerBox = document.getElementById("speakerBox");
-    const pageIndicator = document.getElementById("pageIndicator");
-    const progressBar = document.getElementById("progressBar");
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlideIndex = 0;
 
-    const simBottle = document.getElementById("simBottle");
-    const simDesc = document.getElementById("simDesc");
-    const btnStatic = document.getElementById("btnStatic");
-    const btnShake = document.getElementById("btnShake");
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const slideDots = document.getElementById('slideDots');
+    const speakerNotePanel = document.getElementById('speakerNotePanel');
+    const speakerNoteText = document.getElementById('speakerNoteText');
+    const btnToggleNotes = document.getElementById('btnToggleNotes');
 
-    let current = 0;
-    let notesVisible = false;
-
-    function render() {
-      slides.forEach((s, idx) => s.classList.toggle("active", idx === current));
-      btnPrev.disabled = current === 0;
-      btnNext.disabled = current === slides.length - 1;
-      pageIndicator.textContent = `第 ${current + 1} / ${slides.length} 頁`;
-      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
-      speakerBox.textContent = "💡 講者提示：" + (slides[current].dataset.note || "");
-      speakerBox.classList.toggle("show", notesVisible);
+    // 建立底部頁碼指示點
+    function renderDots() {
+      slideDots.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `前往第 ${idx + 1} 頁`;
+        dot.className = idx === currentSlideIndex
+          ? 'h-2.5 w-7 rounded-full bg-teal-400 transition-all duration-300 cursor-pointer'
+          : 'h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-500 transition-all duration-300 cursor-pointer';
+        dot.addEventListener('click', () => goToSlide(idx));
+        slideDots.appendChild(dot);
+      });
     }
 
-    btnPrev.addEventListener("click", () => {
-      if (current > 0) { current--; render(); }
-    });
+    // 切換至指定投影片
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      slides[currentSlideIndex].classList.remove('active');
+      currentSlideIndex = index;
+      slides[currentSlideIndex].classList.add('active');
 
-    btnNext.addEventListener("click", () => {
-      if (current < slides.length - 1) { current++; render(); }
-    });
+      slideCounter.textContent = `${currentSlideIndex + 1} / ${totalSlides}`;
+      progressBar.style.width = `${((currentSlideIndex + 1) / totalSlides) * 100}%`;
 
-    btnNotes.addEventListener("click", () => {
-      notesVisible = !notesVisible;
-      btnNotes.classList.toggle("active-pill", notesVisible);
-      render();
-    });
+      btnPrev.disabled = currentSlideIndex === 0;
+      btnNext.disabled = currentSlideIndex === totalSlides - 1;
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === " ") {
-        if (current < slides.length - 1) { current++; render(); }
-      } else if (e.key === "ArrowLeft") {
-        if (current > 0) { current--; render(); }
+      speakerNoteText.textContent = slides[currentSlideIndex].dataset.note || '';
+      renderDots();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlideIndex + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlideIndex - 1);
+    }
+
+    // 鍵盤左右鍵支援
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
       }
     });
 
-    btnStatic.addEventListener("click", () => {
-      simBottle.classList.remove("mixed");
-      btnStatic.classList.add("active-pill");
-      btnShake.classList.remove("active-pill");
-      simDesc.innerHTML = "目前為<strong>靜止狀態</strong>：上下液層分明，珠子位於交界附近。";
+    // 講者提示開關
+    btnToggleNotes.addEventListener('click', () => {
+      speakerNotePanel.classList.toggle('hidden');
     });
 
-    btnShake.addEventListener("click", () => {
-      simBottle.classList.add("mixed");
-      btnShake.classList.add("active-pill");
-      btnStatic.classList.remove("active-pill");
-      simDesc.innerHTML = "目前為<strong>搖晃混合</strong>：液體暫時混合，ABS 珠（粉點）下沉、UV 珠（黃點）上浮。";
-    });
+    // 第 5 頁互動模擬器：靜止 vs 搖晃
+    function setBottleState(state) {
+      const btnStatic = document.getElementById('btnStaticState');
+      const btnShaking = document.getElementById('btnShakingState');
+      const simBadge = document.getElementById('simBadge');
+      const simStageHint = document.getElementById('simStageHint');
+      const simTitle = document.getElementById('simTitle');
+      const simDesc = document.getElementById('simDesc');
+      const fluidMixOverlay = document.getElementById('fluidMixOverlay');
+      const beadAbs = document.getElementById('beadAbs');
+      const beadUv = document.getElementById('beadUv');
+      const bottleCaption = document.getElementById('bottleCaption');
 
-    render();
+      if (state === 'static') {
+        btnStatic.className = 'px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-teal-500 text-slate-950 shadow-lg shadow-teal-500/20 transition cursor-pointer';
+        btnShaking.className = 'px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer';
+
+        simBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 text-teal-300';
+        simBadge.textContent = '目前狀態：靜止分層';
+        simStageHint.textContent = '對應實驗圖 A / D';
+        simTitle.textContent = '液體上下分層，ABS 珠與 UV 珠停留在交界附近';
+        simDesc.textContent = '20% 食鹽水溶液位於底部、異丙醇位於上方；ABS 珠與 UV 珠停在混合溶液／介面正中間，呈現穩定的視覺平衡。';
+
+        fluidMixOverlay.style.opacity = '0';
+        beadAbs.style.top = '50%';
+        beadUv.style.top = '50%';
+        bottleCaption.textContent = '靜止時：ABS 珠與 UV 珠位於交界處附近';
+      } else {
+        btnShaking.className = 'px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-amber-400 text-slate-950 shadow-lg shadow-amber-400/20 transition cursor-pointer';
+        btnStatic.className = 'px-5 py-3 rounded-2xl font-bold text-sm sm:text-base bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer';
+
+        simBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300';
+        simBadge.textContent = '目前狀態：搖晃混溶';
+        simStageHint.textContent = '對應實驗圖 B / C';
+        simTitle.textContent = '溶液暫時混合，ABS 珠沉於底部、UV 珠浮在上方';
+        simDesc.textContent = '搖晃使溶液暫時混合並產生流動變化：相對密度較高的 ABS 珠沉向底部，相對密度較低的 UV 珠浮向頂部；停止搖晃後會逐步重新分層。';
+
+        fluidMixOverlay.style.opacity = '1';
+        beadAbs.style.top = '82%';
+        beadUv.style.top = '18%';
+        bottleCaption.textContent = '搖晃時：ABS 珠沉向底部，UV 珠浮向頂部';
+      }
+    }
+
+    // 初始化
+    goToSlide(0);
+    setBottleState('static');
   </script>
 </body>
 </html>
